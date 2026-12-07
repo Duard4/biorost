@@ -292,10 +292,9 @@ async function reset() {
       </button>
     </header>
 
-    <p v-if="testMode" class="banner">Тестовий режим на цьому комп'ютері: нічого не відправляється.</p>
     <p class="banner banner--limit">
-      ⚠ Кожна публікація витрачає хвилини збірки Netlify: їх 300 на місяць. Зберіть кілька змін і
-      опублікуйте разом.
+      ⚠ Кожна публікація витрачає обмежені ресурси безкоштовного хостингу. Тому публікуйте тільки
+      коли всі необхідні зміни внесені.
     </p>
     <p v-if="notice" class="banner">{{ notice }}</p>
     <p v-if="deploy" class="banner" :class="{ 'banner--limit': deploy === 'late' }">
@@ -313,16 +312,20 @@ async function reset() {
         v-for="s in SECTIONS.filter((item) => !item.hidden)"
         :key="s.name"
         type="button"
-        :class="{ active: s === section }"
+        :class="{ active: s.name === section.name }"
+        :aria-current="s.name === section.name ? 'page' : undefined"
         @click="section = s"
       >
         {{ s.label }}<i v-if="edited.includes(s.name)" title="Є зміни" />
       </button>
-      <hr />
-      <button type="button" @click="download">Скачати чернетку</button>
-      <label class="button">Відкрити з файлу<input type="file" accept="application/json" hidden @change="restore" /></label>
-      <button type="button" class="danger" :disabled="!list.length" @click="reset">Скинути чернетку</button>
       <button v-if="token" type="button" @click="forget">Забути токен</button>
+      <!-- Rarely needed: folded away so a stray click does nothing. -->
+      <details class="backup" :open="failed || undefined">
+        <summary>Дії з чернеткою</summary>
+        <button type="button" @click="download">Скачати чернетку</button>
+        <label class="button">Відкрити з файлу<input type="file" accept="application/json" hidden @change="restore" /></label>
+        <button type="button" class="danger" :disabled="!list.length" @click="reset">Скинути чернетку</button>
+      </details>
     </nav>
 
     <main>

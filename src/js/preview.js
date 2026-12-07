@@ -46,7 +46,13 @@ export function showPreviewBar() {
     "position:fixed;left:12px;bottom:12px;z-index:9999;display:flex;gap:12px;align-items:center;" +
     "padding:10px 16px;border-radius:99px;background:#222;color:#fff;font:600 14px system-ui;box-shadow:0 4px 20px #0005";
   bar.innerHTML =
-    'Чорновик: відвідувачі цього не бачать <a href="/admin-biorost/" style="color:#ffd27a">До редактора</a>' +
-    '<a href="/?preview=0" style="color:#ffd27a">Вийти</a>';
+    'Чорновик: відвідувачі цього не бачать <a href="/admin-biorost/" style="color:#ffd27a">До редактора</a>';
+  // The editor is usually still open in the tab that opened this one, and it
+  // refuses to run twice: going back means closing the preview.
+  bar.querySelector("a").addEventListener("click", (event) => {
+    if (!window.opener || window.opener.closed) return;
+    event.preventDefault();
+    window.close();
+  });
   document.body.append(bar);
 }

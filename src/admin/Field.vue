@@ -152,17 +152,20 @@ async function pickSmall(event) {
         {{ busy ? "Обробка…" : value ? "Замінити фото" : "Обрати фото" }}
         <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="pick" />
       </label>
-      <div v-if="ownSmall && value" class="photo__small">
-        <img v-if="smallOf(value)" :src="imageUrl(smallOf(value))" alt="" />
-        <small>{{ smallOf(value) ? "Версія для телефонів" : "Фото невелике, окрема версія не потрібна" }}</small>
-        <label class="button">
-          Своя версія для телефонів
-          <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="pickSmall" />
-        </label>
-      </div>
     </div>
     <p v-if="note" class="photo__note" :class="{ problem: note.problem }">{{ note.text }}</p>
     <p v-else class="photo__note">JPG, PNG або WEBP. Великі фото стискаються автоматично.</p>
+    <div v-if="ownSmall && value" class="photo__small">
+      <img v-if="smallOf(value)" :src="imageUrl(smallOf(value))" alt="" />
+      <span>
+        <b>Версія для телефонів</b>
+        <small>{{ smallOf(value) ? "Робиться сама. Замініть, якщо потрібен інший кадр." : "Не потрібна: фото невелике." }}</small>
+      </span>
+      <label class="button">
+        Замінити
+        <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="pickSmall" />
+      </label>
+    </div>
   </div>
 
   <div v-else-if="field.type === 'html'" class="field">
