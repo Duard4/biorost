@@ -80,6 +80,6 @@ export async function prepare(file, { wide = false, small = 0, side = 0 } = {}) 
     warning: tooSmall
       ? `Фото маленьке (${bitmap.width}×${bitmap.height}) і на сайті може виглядати нечітко.`
       : "",
-    summary: `${size(file.size)} → ${size(blob.size)}${copy ? `, для телефонів ${size(copy.size)}` : ""}`,
+    summary: `${size(file.size)} → ${size(blob.size)}${copy ? `, легша копія ${size(copy.size)}` : ""}`,
   };
 }

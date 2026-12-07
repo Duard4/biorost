@@ -66,9 +66,9 @@ function onToggle(event, item) {
   event.target.open ? opened.value.add(item) : opened.value.delete(item);
 }
 
-// The big page photos swap only on phones; elsewhere the small copy is also the
-// card or thumbnail shown on every screen, and the label must say so.
-const smallName = computed(() => (props.field.folder === "bg-images" ? "для телефонів" : "для картки на сайті"));
+// Only the big page photos let you pick the phone version by hand: it may need a
+// different crop. Other lighter copies are made silently.
+const ownSmall = computed(() => props.field.small && props.field.folder === "bg-images");
 
 const busy = ref(false);
 const note = ref(null);
@@ -94,7 +94,7 @@ async function pickSmall(event) {
   busy.value = true;
   try {
     const { summary } = await uploadSmall(file, props.field, value.value);
-    note.value = { problem: false, text: `Версію ${smallName.value} замінено: ${summary}` };
+    note.value = { problem: false, text: `Версію для телефонів замінено: ${summary}` };
   } catch (e) {
     note.value = { problem: true, text: e.message };
   }
@@ -152,11 +152,11 @@ async function pickSmall(event) {
         {{ busy ? "Обробка…" : value ? "Замінити фото" : "Обрати фото" }}
         <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="pick" />
       </label>
-      <div v-if="field.small && value" class="photo__small">
+      <div v-if="ownSmall && value" class="photo__small">
         <img v-if="smallOf(value)" :src="imageUrl(smallOf(value))" alt="" />
-        <small>{{ smallOf(value) ? `Версія ${smallName}` : "Фото невелике, окрема версія не потрібна" }}</small>
+        <small>{{ smallOf(value) ? "Версія для телефонів" : "Фото невелике, окрема версія не потрібна" }}</small>
         <label class="button">
-          Своя версія {{ smallName }}
+          Своя версія для телефонів
           <input type="file" accept="image/jpeg,image/png,image/webp" hidden @change="pickSmall" />
         </label>
       </div>
