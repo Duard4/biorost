@@ -19,7 +19,7 @@ export function where(trail, value) {
     case "news":
       return item ? { to: "/news", press: [item.title], find: item.title, within: ".article" } : { to: "/news" };
     case "maps":
-      return item ? { to: "/maps", press: [item.name], find: child?.name, within: ".maps__table" } : { to: "/maps" };
+      return item ? { to: "/maps", press: [item.name, child?.name].filter(Boolean), find: child?.name, within: ".maps__table" } : { to: "/maps" };
     case "managers":
       return item ? { to: "/about", find: item.name, within: ".team" } : { to: "/about", selector: ".team" };
     case "vacancies":

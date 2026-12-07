@@ -1,18 +1,51 @@
 <script setup>
 import { TEL, PHONE, EMAIL, ADDRESS, INSTAGRAM_URL } from "../js/contacts";
-import { ref, watch, onMounted, onUnmounted } from "vue";
+import { ref, watch, nextTick, onMounted, onUnmounted } from "vue";
+import { items } from "../js/data";
+import maps from "../content/maps.json";
+import vacancies from "../content/vacancies.json";
 import { useRoute } from "vue-router";
 import SearchComponent from "./SearchComponent.vue";
 
 const MAP_URL = "https://maps.app.goo.gl/B4SRqeFBW5ZKHrT6A";
 const INSTAGRAM = INSTAGRAM_URL;
 
+// The second line of each phone menu entry comes from the content, so it stays
+// true after edits in /admin.
+const forms = { one: "препарат", few: "препарати", many: "препаратів", other: "препарату" };
+const products = `${items.length} ${forms[new Intl.PluralRules("uk").select(items.length)]}`;
+
 const links = [
-  { text: "Продукція", to: "/products" },
-  { text: "Карти внесення", to: "/maps" },
-  { text: "Про нас", to: "/about" },
-  { text: "Новини", to: "/news" },
-  { text: "Контакти", to: "/contacts" },
+  {
+    text: "Продукція",
+    to: "/products",
+    note: products,
+    icon: "M7 20h10M12 20c0-6 0-8 0-9M12 11C12 7 9 5 5 5c0 4 3 6 7 6zM12 13c0-3 2.500-5 7-5 0 3.500-3 5-7 5z",
+  },
+  {
+    text: "Карти внесення",
+    to: "/maps",
+    note: maps.crops.map((c) => c.name).join(", "),
+    icon: "M4 5h16v14H4zM4 10h16M4 14.500h16M10 10v9",
+  },
+  {
+    text: "Про нас",
+    to: "/about",
+    note: vacancies.length ? "Команда, сертифікати, вакансії" : "Команда та сертифікати",
+    icon: "M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7zM3 20c0-3.500 2.700-5.500 6-5.500s6 2 6 5.500M16 4.500a3.500 3.500 0 0 1 0 6.500M17.500 14.800c2.100.700 3.500 2.500 3.500 5.200",
+  },
+  {
+    text: "Новини",
+    to: "/news",
+    note: "Статті та поради",
+    icon: "M5 4h14v16H5zM8 8h8M8 12h8M8 16h5",
+  },
+  {
+    text: "Контакти",
+    to: "/contacts",
+    note: "Телефони та форма заявки",
+    icon: "M4 5h16v14H4zM4 7l8 6 8-6",
+  },
 ];
 
 const open = ref(false);
@@ -22,9 +55,22 @@ const route = useRoute();
 const onScroll = () => (scrolled.value = window.scrollY > 8);
 const onKey = (e) => e.key === "Escape" && (open.value = false);
 
-watch(open, (v) => {
+const burger = ref(null);
+const closeButton = ref(null);
+const drawer = ref(null);
+
+watch(open, async (v) => {
   document.body.style.overflow = v ? "hidden" : "";
+  // Keyboard and screen readers follow the menu in and back out.
+  if (v) {
+    await nextTick();
+    closeButton.value?.focus({ preventScroll: true });
+  } else if (drawer.value?.contains(document.activeElement)) {
+    burger.value?.focus({ preventScroll: true });
+  }
 });
+// Also covers a link to the page already open, where the address stays the same.
+const closeOnLink = (event) => event.target.closest("a") && (open.value = false);
 watch(
   () => route.fullPath,
   () => (open.value = false),
@@ -115,6 +161,7 @@ onUnmounted(() => {
           >Замовити</router-link
         >
         <button
+          ref="burger"
           type="button"
           class="burger"
           :class="{ 'is-open': open }"
@@ -137,10 +184,12 @@ onUnmounted(() => {
   ></div>
   <aside
     id="mobile-drawer"
+    ref="drawer"
     class="drawer"
     :class="{ open }"
-    :aria-hidden="!open"
+    :inert="open ? null : ''"
     aria-label="Меню"
+    @click="closeOnLink"
   >
     <div class="drawer__head">
       <img
@@ -151,6 +200,7 @@ onUnmounted(() => {
         height="32"
       />
       <button
+        ref="closeButton"
         type="button"
         class="drawer__close"
         aria-label="Закрити меню"
@@ -172,7 +222,22 @@ onUnmounted(() => {
         :style="{ '--i': i }"
         :to="link.to"
       >
-        <span>{{ link.text }}</span>
+        <span class="drawer__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              :d="link.icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </span>
+        <span class="drawer__label">
+          {{ link.text }}
+          <small>{{ link.note }}</small>
+        </span>
         <svg
           class="drawer__chevron"
           width="18"
@@ -376,8 +441,6 @@ onUnmounted(() => {
   height: 100dvh;
   padding: var(--space-5);
   background: var(--surface);
-  border-top-left-radius: var(--radius-lg);
-  border-bottom-left-radius: var(--radius-lg);
   box-shadow: -24px 0 60px oklch(0.2 0.04 45 / 0.28);
   transform: translateX(105%);
   transition: transform var(--dur-slow) var(--ease-out-expo);
@@ -423,26 +486,48 @@ onUnmounted(() => {
 .drawer__nav {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-2);
 }
+/* Same rows as the application maps on phones. */
 .drawer__link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  gap: var(--space-3);
   padding: var(--space-3);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
   font-weight: 600;
-  color: var(--brand-ink);
+  line-height: 1.3;
+  color: var(--ink);
   text-decoration: none;
   opacity: 0;
   transform: translateX(16px);
   transition:
     opacity var(--dur) var(--ease-out-quart),
     transform var(--dur) var(--ease-out-quart),
-    background var(--dur) var(--ease-out-quart),
-    color var(--dur) var(--ease-out-quart);
+    border-color var(--dur) var(--ease-out-quart);
+}
+.drawer__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--brand-wash);
+  color: var(--brand-ink);
+}
+.drawer__label {
+  flex: 1;
+  min-width: 0;
+}
+.drawer__label small {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .drawer.open .drawer__link {
   opacity: 1;
@@ -451,12 +536,19 @@ onUnmounted(() => {
 }
 .drawer__link:hover,
 .drawer__link.router-link-active {
-  background: var(--brand-wash);
-  color: var(--brand);
+  border-color: var(--brand);
+}
+.drawer__link.router-link-active .drawer__icon {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.drawer__link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 .drawer__chevron {
   flex: none;
-  color: var(--accent);
+  color: var(--brand);
   transition: transform var(--dur) var(--ease-out-quart);
 }
 .drawer__link:hover .drawer__chevron {
@@ -495,8 +587,8 @@ onUnmounted(() => {
   flex-direction: column;
   gap: var(--space-3);
   padding: var(--space-4);
+  border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface-sunk);
   font-style: normal;
 }
 .drawer__contacts a {

@@ -1,6 +1,6 @@
 <script setup>
 import texts from "../content/texts.json";
-import { ref, reactive, computed } from "vue";
+import { ref, computed } from "vue";
 import InjTableComponent from "../components/InjTableComponent.vue";
 import maps from "../content/maps.json";
 import { usePageSeo } from "../js/seo";
@@ -13,11 +13,7 @@ usePageSeo({
   path: "/maps",
 });
 
-// "expanded" is the open/closed state of a stage on narrow screens.
-const crops = maps.crops.map((c) => ({
-  ...c,
-  stages: reactive(c.stages.map((s) => ({ ...s, expanded: false }))),
-}));
+const crops = maps.crops;
 const active = ref(crops[0].id);
 const treatments = computed(
   () => crops.find((c) => c.id === active.value).stages,
@@ -158,6 +154,25 @@ const treatments = computed(
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-8);
+}
+
+/* Same width as the table's own switch to the phone layout. */
+@media (max-width: 767px) {
+  .maps__tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    border-radius: var(--radius-md);
+  }
+  .maps__tab {
+    padding-inline: var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+  .maps__table {
+    background: none;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

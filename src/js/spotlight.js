@@ -6,7 +6,7 @@ const plain = (s) =>
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase()
-    .slice(0, 60);
+    .slice(0, 200);
 
 const visible = (el) => el.getClientRects().length > 0;
 
@@ -58,9 +58,9 @@ export async function spotlight() {
     const button = [...page.querySelectorAll("button")].find((b) => plain(b.textContent) === plain(label));
     // An accordion that is already open must not be closed again.
     if (button && button.getAttribute("aria-expanded") !== "true") button.click();
+    // Let the page redraw, or the old tab's content would be used.
+    await new Promise((resolve) => setTimeout(resolve, 150));
   }
-  // Let the page redraw, or the old tab's text would be marked.
-  if (show.press) await new Promise((resolve) => setTimeout(resolve, 150));
   if (!show.selector && !show.find) return;
   const el = await waitFor(() => {
     if (show.selector) return document.querySelector(show.selector);
