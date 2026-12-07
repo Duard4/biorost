@@ -1,4 +1,5 @@
 <script setup>
+import texts from "../content/texts.json";
 import { computed, onMounted, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import ProductCategoryFilter from "../components/product/ProductCategoryFilter.vue";
@@ -62,12 +63,8 @@ watch(activeProduct, (val) => {
     <div class="container">
       <header class="products__head">
         <p class="products__kicker">Каталог · {{ count }} продуктів</p>
-        <h1 class="products__title">Наша продукція</h1>
-        <p class="products__lead">
-          Органо-мінеральні добрива, інокулянти, біофунгіциди, біоінсектициди,
-          ґрунтові бактерії та фітогормони – для промислових господарств і
-          приватних ділянок по всій Україні.
-        </p>
+        <h1 class="products__title">{{ texts.products.title }}</h1>
+        <p class="products__lead">{{ texts.products.text }}</p>
       </header>
 
       <ProductCategoryFilter />

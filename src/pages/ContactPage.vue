@@ -2,12 +2,9 @@
   <div class="page contact">
     <div class="container">
       <header class="contact__head">
-        <p class="contact__kicker">Зв'язок · консультація агронома</p>
-        <h1 class="contact__title">Контакти</h1>
-        <p class="contact__lead">
-          Напишіть або зателефонуйте – підберемо програму живлення під вашу
-          культуру, ґрунт і бюджет.
-        </p>
+        <p class="contact__kicker">{{ texts.contacts.kicker }}</p>
+        <h1 class="contact__title">{{ texts.contacts.title }}</h1>
+        <p class="contact__lead">{{ texts.contacts.text }}</p>
       </header>
 
       <div class="contact__grid">
@@ -16,12 +13,13 @@
           <div class="info__item">
             <span class="info__label">Юридична адреса</span>
             <p>
-              ТОВ «Органіка України», 69083, м. Запоріжжя, вул. Луганська, 29а
+              ТОВ «Органіка України», {{ ADDRESS.postalCode }}, м.
+              {{ ADDRESS.city }}, {{ ADDRESS.street }}
             </p>
           </div>
           <div class="info__item">
             <span class="info__label">Виробництво</span>
-            <p>69031, м. Запоріжжя, вул. Дослідна станція, 45</p>
+            <p>{{ PRODUCTION_ADDRESS }}</p>
           </div>
           <div class="info__item">
             <span class="info__label">E-mail</span>
@@ -33,17 +31,17 @@
             <span class="info__label">Instagram</span>
             <a
               class="info__link hover"
-              href="https://www.instagram.com/biorost_zp/"
+              :href="INSTAGRAM_URL"
               target="_blank"
               rel="noopener"
-              >biorost_zp</a
+              >{{ INSTAGRAM }}</a
             >
           </div>
         </address>
 
         <!-- Form -->
         <div class="form-card" id="form">
-          <h2 class="form-card__title">Зв'яжіться з нами</h2>
+          <h2 class="form-card__title">{{ texts.contacts.formTitle }}</h2>
           <form class="form" novalidate @submit.prevent="sendEmail">
             <label class="field" for="name">
               <span class="field__label">Ваше ім'я <em>*</em></span>
@@ -162,13 +160,8 @@
       <!-- Direct phones -->
       <section class="phones" aria-labelledby="phones-title">
         <div class="phones__head">
-          <h2 id="phones-title" class="phones__title">
-            Зателефонувати напряму
-          </h2>
-          <p class="phones__lead">
-            Керівник і менеджери-агрономи підкажуть із вибором препаратів,
-            нормами внесення та доставкою по всій Україні.
-          </p>
+          <h2 id="phones-title" class="phones__title">{{ texts.contacts.phonesTitle }}</h2>
+          <p class="phones__lead">{{ texts.contacts.phonesText }}</p>
         </div>
         <ul class="phones__list">
           <li
@@ -196,7 +189,7 @@
       </section>
 
       <div class="map-wrap">
-        <h2 class="title map-wrap__title">Ми на карті</h2>
+        <h2 class="title map-wrap__title">{{ texts.contacts.mapTitle }}</h2>
         <iframe
           class="map"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2680.4912022686235!2d35.2232529!3d47.7913132!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40dc5e96e0c8ea41%3A0x5de18d14ab65449a!2z0JvRg9Cz0LDQvdGB0LrQsNGPINGD0LsuLCAyOSwg0JfQsNC_0L7RgNC-0LbRjNC1LCDQl9Cw0L_QvtGA0L7QttGB0LrQsNGPINC-0LHQu9Cw0YHRgtGMLCA2OTAwMA!5e0!3m2!1sru!2sua!4v1758735269486!5m2!1sru!2sua"
@@ -220,9 +213,20 @@
 </template>
 
 <script>
+import texts from "../content/texts.json";
+import vacancies from "../content/vacancies.json";
 import { resolvePrefill } from "../js/contactPrefill.js";
 import emailjs from "@emailjs/browser";
 import { usePageSeo } from "../js/seo";
+import {
+  TEL,
+  EMAIL,
+  TEAM,
+  ADDRESS,
+  PRODUCTION_ADDRESS,
+  INSTAGRAM,
+  INSTAGRAM_URL,
+} from "../js/contacts";
 
 export default {
   name: "ContactPage",
@@ -234,42 +238,12 @@ export default {
         "Контакти ТМ «Біорост»: телефон, e-mail, адреса виробництва в Запоріжжі. Замовте органічні добрива та біопрепарати або консультацію агронома.",
       path: "/contacts",
     });
-    return { TEL: "+380687579303", EMAIL: "a0687579303@gmail.com" };
+    return { TEL, EMAIL, ADDRESS, PRODUCTION_ADDRESS, INSTAGRAM, INSTAGRAM_URL };
   },
   data() {
     return {
-      team: [
-        {
-          role: "Керівник",
-          name: "Пархоменко Дмитро",
-          phones: ["+380 67 610 05 89"],
-        },
-        {
-          role: "Головний технолог",
-          name: "Круглік Денис",
-          phones: ["+380 68 757 93 03"],
-        },
-        {
-          role: "Менеджер",
-          name: "Роман",
-          phones: ["+380 97 737 05 96", "+380 50 520 89 84"],
-        },
-        {
-          role: "Менеджер",
-          name: "Таісія",
-          phones: ["+380 63 972 20 45"],
-        },
-        {
-          role: "Менеджер",
-          name: "Валерій",
-          phones: ["+380 98 837 68 49"],
-        },
-        {
-          role: "Менеджер",
-          name: "Оксана",
-          phones: ["+380 66 472 29 55"],
-        },
-      ],
+      team: TEAM,
+      texts,
       form: {
         name: "",
         farm: "",
@@ -296,10 +270,8 @@ export default {
           "Про доставку",
           "Інше",
         ],
-        Вакансії: [
-          "Спеціаліст з наукової роботи",
-          "Менеджер з продажу органічних добрив (B2B)",
-        ],
+        // The topic disappears while there are no open positions.
+        ...(vacancies.length && { Вакансії: vacancies.map((v) => v.title) }),
         Відгук: ["Скарга", "Пропозиція", "Подяка"],
       },
       subcategories: [],

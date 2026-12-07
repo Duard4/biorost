@@ -1,8 +1,16 @@
 <script setup>
-const TEL = "+380687579303";
-const EMAIL = "a0687579303@gmail.com";
+import texts from "../content/texts.json";
+import {
+  TEL,
+  PHONE,
+  EMAIL,
+  ADDRESS,
+  PRODUCTION_ADDRESS_FOOTER,
+  INSTAGRAM as INSTAGRAM_NAME,
+  INSTAGRAM_URL,
+} from "../js/contacts";
 const MAP_URL = "https://maps.app.goo.gl/B4SRqeFBW5ZKHrT6A";
-const INSTAGRAM = "https://www.instagram.com/biorost_zp/";
+const INSTAGRAM = INSTAGRAM_URL;
 const year = new Date().getFullYear();
 
 const nav = [
@@ -25,15 +33,12 @@ const nav = [
           width="160"
           height="42"
         />
-        <p class="footer__tagline">
-          Органічні добрива та біопрепарати для відновлення родючості ґрунту.
-          Власне виробництво в Запоріжжі з 2013 року.
-        </p>
+        <p class="footer__tagline">{{ texts.footer.tagline }}</p>
         <a class="footer__ig" :href="INSTAGRAM" target="_blank" rel="noopener">
           <svg width="20" height="20" aria-hidden="true">
             <use href="/assets/icons.svg#icon-instagram" />
           </svg>
-          biorost_zp
+          {{ INSTAGRAM_NAME }}
         </a>
       </div>
 
@@ -51,15 +56,15 @@ const nav = [
         <ul>
           <li>
             <span class="footer__label">Юридична адреса</span>
-            ТОВ «Органіка України», 69083, Запоріжжя, вул. Луганська, 29а
+            ТОВ «Органіка України», {{ ADDRESS.postalCode }}, {{ ADDRESS.city }}, {{ ADDRESS.street }}
           </li>
           <li>
             <span class="footer__label">Виробництво</span>
-            69031, Запоріжжя, вул. Дослідна станція, 45
+            {{ PRODUCTION_ADDRESS_FOOTER }}
           </li>
           <li>
             <span class="footer__label">Телефон</span>
-            <a class="hover" :href="`tel:${TEL}`">+380 68 757 93 03</a>
+            <a class="hover" :href="`tel:${TEL}`">{{ PHONE }}</a>
           </li>
           <li>
             <span class="footer__label">E-mail</span>

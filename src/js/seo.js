@@ -5,14 +5,14 @@
 import { useHead } from "@unhead/vue";
 import { items, types } from "./data";
 import about from "../assets/data/about.json";
+import siteImages from "../content/images.json";
+import { TEL, EMAIL, ADDRESS, INSTAGRAM_URL } from "./contacts";
 
 const SITE_URL = "https://www.biorost.ua";
 const LOGO = `${SITE_URL}/assets/content-images/logo.webp`;
-const OG_IMAGE = `${SITE_URL}/assets/bg-images/hero.webp`;
+const OG_IMAGE = `${SITE_URL}${siteImages.hero}`;
 const OG_IMAGE_W = 1920;
 const OG_IMAGE_H = 1144;
-const PHONE = "+380687579303";
-const EMAIL = "a0687579303@gmail.com";
 
 const abs = (path) => `${SITE_URL}${path}`;
 const typeName = (typeStr) => {
@@ -37,12 +37,12 @@ const localBusiness = {
   description: SITE_DESCRIPTION,
   foundingDate: String(about.founded),
   email: EMAIL,
-  telephone: PHONE,
+  telephone: TEL,
   address: {
     "@type": "PostalAddress",
-    streetAddress: "вул. Луганська, 29а",
-    addressLocality: "Запоріжжя",
-    postalCode: "69083",
+    streetAddress: ADDRESS.street,
+    addressLocality: ADDRESS.city,
+    postalCode: ADDRESS.postalCode,
     addressCountry: "UA",
   },
   geo: {
@@ -53,7 +53,7 @@ const localBusiness = {
   hasMap: "https://maps.app.goo.gl/B4SRqeFBW5ZKHrT6A",
   priceRange: "₴₴",
   areaServed: { "@type": "Country", name: "Україна" },
-  sameAs: ["https://www.instagram.com/biorost_zp/"],
+  sameAs: [INSTAGRAM_URL],
   openingHoursSpecification: {
     "@type": "OpeningHoursSpecification",
     dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
@@ -62,7 +62,7 @@ const localBusiness = {
   },
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: PHONE,
+    telephone: TEL,
     contactType: "sales",
     areaServed: "UA",
     availableLanguage: ["Ukrainian"],

@@ -1,6 +1,7 @@
 <script setup>
 import { computed } from "vue";
 import { categoryName } from "../../js/useProductCatalog";
+import { small } from "../../js/img";
 
 const props = defineProps({
   product: { type: Object, required: true },
@@ -23,7 +24,7 @@ const priority = computed(() => props.index < 4);
     >
       <span class="card__media">
         <img
-          :src="product.frontImage"
+          :src="small(product.frontImage)"
           :alt="product.title"
           :loading="priority ? 'eager' : 'lazy'"
           :fetchpriority="priority ? 'high' : 'auto'"

@@ -1,6 +1,7 @@
 <script setup>
+import texts from "../content/texts.json";
 import { ref, computed } from "vue";
-import { articles } from "../js/articles";
+import articles from "../content/news.json";
 import { usePageSeo } from "../js/seo";
 
 usePageSeo({
@@ -19,12 +20,9 @@ const current = computed(() => articles[openIndex.value]);
   <div class="page news">
     <div class="container news__inner">
       <header class="news__head">
-        <p class="news__kicker">Журнал · агрономія та родючість</p>
-        <h1 class="news__title">Новини та статті</h1>
-        <p class="news__lead">
-          Практичні матеріали про відновлення ґрунту, біопрепарати й технології
-          живлення культур.
-        </p>
+        <p class="news__kicker">{{ texts.news.kicker }}</p>
+        <h1 class="news__title">{{ texts.news.title }}</h1>
+        <p class="news__lead">{{ texts.news.text }}</p>
       </header>
 
       <ul v-if="articles.length > 1" class="news__list">

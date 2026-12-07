@@ -1,12 +1,11 @@
 <script setup>
+import { TEL, PHONE, EMAIL, ADDRESS, INSTAGRAM_URL } from "../js/contacts";
 import { ref, watch, onMounted, onUnmounted } from "vue";
 import { useRoute } from "vue-router";
 import SearchComponent from "./SearchComponent.vue";
 
 const MAP_URL = "https://maps.app.goo.gl/B4SRqeFBW5ZKHrT6A";
-const TEL = "+380687579303";
-const EMAIL = "a0687579303@gmail.com";
-const INSTAGRAM = "https://www.instagram.com/biorost_zp/";
+const INSTAGRAM = INSTAGRAM_URL;
 
 const links = [
   { text: "Продукція", to: "/products" },
@@ -56,7 +55,7 @@ onUnmounted(() => {
         <svg width="16" height="16" aria-hidden="true">
           <use href="/assets/icons.svg#icon-location" />
         </svg>
-        <span class="topbar__loc-full">вул. Луганська, 29а, Запоріжжя</span>
+        <span class="topbar__loc-full">{{ ADDRESS.street }}, {{ ADDRESS.city }}</span>
         <span class="topbar__loc-short">Запоріжжя</span>
       </a>
       <div class="topbar__contacts">
@@ -65,7 +64,7 @@ onUnmounted(() => {
           <svg width="16" height="16" aria-hidden="true">
             <use href="/assets/icons.svg#icon-phone" />
           </svg>
-          <span>+380 68 757 93 03</span>
+          <span>{{ PHONE }}</span>
         </a>
         <a
           class="topbar__item topbar__icon"
@@ -202,13 +201,13 @@ onUnmounted(() => {
           <svg width="18" height="18" aria-hidden="true">
             <use href="/assets/icons.svg#icon-location" />
           </svg>
-          вул. Луганська, 29а, Запоріжжя
+          {{ ADDRESS.street }}, {{ ADDRESS.city }}
         </a>
         <a :href="`tel:${TEL}`">
           <svg width="18" height="18" aria-hidden="true">
             <use href="/assets/icons.svg#icon-phone" />
           </svg>
-          +380 68 757 93 03
+          {{ PHONE }}
         </a>
         <a :href="`mailto:${EMAIL}`">
           <svg width="18" height="18" aria-hidden="true">

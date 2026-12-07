@@ -1,4 +1,7 @@
 <script setup>
+import texts from "../content/texts.json";
+import siteImages from "../content/images.json";
+import { small, PHONE } from "../js/img";
 import { computed } from "vue";
 import { items, types } from "../js/data";
 import about from "../assets/data/about.json";
@@ -13,27 +16,18 @@ usePageSeo({
 
 const years = new Date().getFullYear() - about.founded;
 
-const descriptions = {
-  org: "Мікродобрива з металами, кислотами та гуматами для живлення культур.",
-  ino: "Живі бактерії та гриби для потужної кореневої системи.",
-  fun: "Захист від кореневих гнилей, фітофторозу та грибкових хвороб.",
-  ins: "Біологічний контроль ґрунтових і листових шкідників.",
-  bact: "Азотфіксація та мобілізація фосфору й калію в ґрунті.",
-  fito: "Стимуляція росту, цвітіння та формування врожаю.",
-};
-
 const categories = computed(() =>
   types.map((t) => ({
     ...t,
-    description: descriptions[t.id] || "",
+    description: texts.categories[t.id] || "",
     count: items.filter((p) => String(p.type).split(" ").includes(t.id)).length,
   })),
 );
 
 const proof = [
-  { num: `${years}`, label: "років власного виробництва" },
-  { num: `${items.length}+`, label: "продуктів у каталозі" },
-  { num: "100%", label: "органічна основа" },
+  { num: `${years}`, label: texts.home.statYears },
+  { num: `${items.length}+`, label: texts.home.statProducts },
+  { num: "100%", label: texts.home.statOrganic },
 ];
 </script>
 
@@ -43,15 +37,9 @@ const proof = [
     <section class="hero">
       <div class="container hero__grid">
         <div class="hero__copy">
-          <p class="hero__kicker">ТОВ «Органіка України» · Запоріжжя</p>
-          <h1 class="hero__title">
-            Живий ґрунт – основа<br />
-            високого врожаю
-          </h1>
-          <p class="hero__lead">
-            Органічні та органо-мінеральні добрива, інокулянти й біопрепарати,
-            що відновлюють родючість ґрунту та захищають культури без хімії.
-          </p>
+          <p class="hero__kicker">{{ texts.home.heroKicker }}</p>
+          <h1 class="hero__title" style="white-space: pre-line">{{ texts.home.heroTitle }}</h1>
+          <p class="hero__lead">{{ texts.home.heroText }}</p>
           <div class="hero__actions">
             <router-link class="btn btn--primary" to="/products"
               >Переглянути продукцію</router-link
@@ -63,13 +51,16 @@ const proof = [
         </div>
 
         <figure class="hero__media">
-          <img
-            src="/assets/bg-images/hero.webp"
+          <picture>
+            <source :media="PHONE" :srcset="small(siteImages.hero)" />
+            <img
+            :src="siteImages.hero"
             alt="Молоді сходи на родючому ґрунті – органічне землеробство ТМ Біорост"
             width="900"
             height="700"
             fetchpriority="high"
           />
+          </picture>
           <p class="hero__badge">
             <span class="hero__badge-num">BIO</span>
             <span class="hero__badge-text"
@@ -94,13 +85,8 @@ const proof = [
     <section class="section catalog">
       <div class="container">
         <header class="catalog__head">
-          <h2 class="title catalog__title">
-            Шість напрямів для повного циклу живлення
-          </h2>
-          <p class="lead">
-            Від обробки насіння до наливу плодів – рішення на кожну фазу
-            вегетації, для промислових господарств і приватних ділянок.
-          </p>
+          <h2 class="title catalog__title">{{ texts.home.catalogTitle }}</h2>
+          <p class="lead">{{ texts.home.catalogText }}</p>
         </header>
 
         <ul class="catalog__grid">
@@ -123,22 +109,20 @@ const proof = [
     <section class="section--tight story">
       <div class="container story__grid">
         <figure class="story__media">
-          <img
-            src="/assets/bg-images/about.webp"
+          <picture>
+            <source :media="PHONE" :srcset="small(siteImages.story)" />
+            <img
+            :src="siteImages.story"
             alt="Здоровий ґрунт із розвиненою кореневою системою рослин"
             loading="lazy"
             width="720"
             height="560"
           />
+          </picture>
         </figure>
         <div class="story__copy">
-          <h2 class="title">Ми відновлюємо ґрунт, а не виснажуємо його</h2>
-          <p class="text story__text">
-            Корисні гриби й бактерії в наших препаратах структурують ґрунт,
-            очищують його від патогенів і запускають гуміфікацію. Це підвищує
-            родючість рік за роком – на відміну від мінеральної хімії, що
-            виснажує землю.
-          </p>
+          <h2 class="title">{{ texts.home.storyTitle }}</h2>
+          <p class="text story__text">{{ texts.home.storyText }}</p>
           <router-link class="btn btn--clay" to="/about"
             >Про виробництво</router-link
           >
@@ -151,13 +135,8 @@ const proof = [
       <div class="container">
         <div class="maps-cta">
           <div class="maps-cta__copy">
-            <h2 class="maps-cta__title">
-              Карти внесення для пшениці та ріпаку
-            </h2>
-            <p class="maps-cta__text">
-              Покрокові схеми застосування препаратів по фазах вегетації –
-              норми, способи обробки та комбінації для кожного етапу.
-            </p>
+            <h2 class="maps-cta__title">{{ texts.home.mapsTitle }}</h2>
+            <p class="maps-cta__text">{{ texts.home.mapsText }}</p>
           </div>
           <router-link class="btn btn--on-dark" to="/maps"
             >Відкрити карти внесення</router-link
@@ -169,13 +148,8 @@ const proof = [
     <!-- Final CTA -->
     <section class="section--tight final-cta">
       <div class="container">
-        <h2 class="title final-cta__title">
-          Підберемо програму живлення під вашу культуру
-        </h2>
-        <p class="lead final-cta__lead">
-          Напишіть нам – менеджери-агрономи Ігор та Оксана допоможуть із вибором
-          препаратів, нормами та доставкою по всій Україні.
-        </p>
+        <h2 class="title final-cta__title">{{ texts.home.ctaTitle }}</h2>
+        <p class="lead final-cta__lead">{{ texts.home.ctaText }}</p>
         <div class="final-cta__actions">
           <router-link class="btn btn--primary" :to="requestQuery()"
             >Залишити заявку</router-link

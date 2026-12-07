@@ -1,3 +1,4 @@
+import fs from 'node:fs'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vuetify from 'vite-plugin-vuetify'
@@ -26,7 +27,38 @@ export default defineConfig(async () => {
   }
 
   return {
+    // The editor is a separate page, so its code is not loaded by site visitors.
+    build: { rollupOptions: { input: { main: 'index.html', admin: 'admin/index.html' } } },
     plugins: [
+      {
+        // index.html preloads the main photo, which the editor can replace.
+        name: 'hero-preload',
+        // 'pre': the placeholder must be gone before Vite reads the URL.
+        transformIndexHtml: {
+          order: 'pre',
+          handler: (html) => {
+            const json = (file) => JSON.parse(fs.readFileSync(`src/content/${file}.json`, 'utf8'))
+            const { hero } = json('images')
+            const link = (href, media) =>
+              `<link rel="preload" as="image" href="${href}" media="${media}" fetchpriority="high" />`
+            return html.replace(
+              '<!--HERO_PRELOAD-->',
+              link(json('small')[hero] || hero, '(max-width: 700px)') + link(hero, '(min-width: 701px)'),
+            )
+          },
+        },
+      },
+      {
+        // The editor reads this to tell whether a published change is online.
+        name: 'site-version',
+        generateBundle() {
+          this.emitFile({
+            type: 'asset',
+            fileName: 'version.json',
+            source: JSON.stringify({ commit: process.env.COMMIT_REF || null }),
+          })
+        },
+      },
       vue(),
       vuetify({ autoImport: true }),
       // Prerender the SPA to static HTML at build time so crawlers and AI

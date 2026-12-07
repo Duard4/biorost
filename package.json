@@ -8,6 +8,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "check": "node scripts/check-content.js",
+    "test": "node --test scripts/test-admin.js",
+    "prebuild": "npm run check",
     "build": "vite build",
     "preview": "vite preview"
   },

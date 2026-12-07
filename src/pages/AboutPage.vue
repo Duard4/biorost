@@ -1,4 +1,8 @@
 <script setup>
+import texts from "../content/texts.json";
+import certificateList from "../content/certificates.json";
+import jobs from "../content/vacancies.json";
+import { small } from "../js/img";
 import { ref } from "vue";
 import about from "../assets/data/about.json";
 import { managers } from "../js/data";
@@ -20,39 +24,9 @@ const years = new Date().getFullYear() - about.founded;
 const openRow = ref(0);
 const toggleRow = (i) => (openRow.value = openRow.value === i ? null : i);
 
-const certificates = [1, 2].map(
-  (n) => `/assets/content-images/certificate-${n}.webp`,
-);
+const certificates = certificateList.map((c) => c.image);
 const certOpen = ref(false);
 
-const jobs = [
-  {
-    title: "Спеціаліст з наукової роботи",
-    description:
-      "Пошук лабораторій для аналізу зразків продукції заводу, аналіз результатів, робота з науковими джерелами, процеси сертифікації виробництва та продукції, розробка рекомендацій із застосування препаратів у сільгоспвиробництві.",
-    skills: [
-      "Повна зайнятість (готові взяти студента)",
-      "Досвід роботи від 2 років",
-      "Вища освіта: хімія, біологія, агрономія або захист рослин",
-      "Старанність та дисциплінованість",
-      "Допитливість і бажання розвиватися",
-      "Творчий підхід до вирішення задач",
-    ],
-  },
-  {
-    title: "Менеджер з продажу органічних добрив (B2B)",
-    description:
-      "Просування продукції заводу в закріпленому регіоні, супровід клієнтів, консультації із застосування препаратів, ведення CRM. Можливі відрядження. Перевагою буде напрацьована база клієнтів.",
-    skills: [
-      "Вища або середня агрономічна освіта (бажано)",
-      "Розуміння основ сільгоспгалузі",
-      "Досвід у B2B-продажах – від 1 року",
-      "Готовність освоїти CRM-системи",
-      "Зацікавленість у стратегічному розвитку компанії",
-      "Дисциплінованість, порядність, відповідальність",
-    ],
-  },
-];
 const openJob = ref(null);
 const toggleJob = (i) => (openJob.value = openJob.value === i ? null : i);
 
@@ -71,9 +45,7 @@ const emailOf = (contact) => contact.split(" ")[0];
         <p class="about__kicker">
           {{ about.company }} · з {{ about.founded }} року
         </p>
-        <h1 class="about__title">
-          Ми відновлюємо ґрунт,<br />а не виснажуємо його
-        </h1>
+        <h1 class="about__title" style="white-space: pre-line">{{ texts.about.title }}</h1>
         <p class="about__lead">{{ about.text }}</p>
       </div>
     </section>
@@ -81,11 +53,8 @@ const emailOf = (contact) => contact.split(" ")[0];
     <!-- Philosophy accordion -->
     <section class="section section-accordion">
       <div class="container">
-        <h2 class="title about__h2">Що дає жива органіка</h2>
-        <p class="lead about__h2-lead">
-          Три напрями впливу наших препаратів – на ґрунт, на рослину та на все,
-          що живе поруч.
-        </p>
+        <h2 class="title about__h2">{{ texts.about.benefitsTitle }}</h2>
+        <p class="lead about__h2-lead">{{ texts.about.benefitsText }}</p>
         <ul class="acc">
           <li
             v-for="(row, i) in about.rows"
@@ -114,16 +83,13 @@ const emailOf = (contact) => contact.split(" ")[0];
     <!-- Team -->
     <section class="section team">
       <div class="container">
-        <h2 class="title about__h2">Наші менеджери-агрономи</h2>
-        <p class="lead about__h2-lead">
-          Підкажуть із вибором препаратів, нормами внесення та доставкою по всій
-          Україні.
-        </p>
+        <h2 class="title about__h2">{{ texts.about.teamTitle }}</h2>
+        <p class="lead about__h2-lead">{{ texts.about.teamText }}</p>
         <div class="team__grid">
           <article v-for="m in managers" :key="m.name" class="mcard">
             <img
               class="mcard__img"
-              :src="m.image"
+              :src="small(m.image)"
               :alt="m.name"
               loading="lazy"
               width="320"
@@ -151,25 +117,22 @@ const emailOf = (contact) => contact.split(" ")[0];
     </section>
 
     <!-- Certificates -->
-    <section class="section--tight">
+    <section v-if="certificates.length" class="section--tight">
       <div class="container">
         <div class="cert">
           <div class="cert__copy">
-            <h2 class="cert__title">Сертифікована продукція</h2>
-            <p class="cert__text">
-              Усі добрива та препарати проходять контроль якості й мають
-              підтвердні документи. Перегляньте сертифікати компанії.
-            </p>
+            <h2 class="cert__title">{{ texts.about.certTitle }}</h2>
+            <p class="cert__text">{{ texts.about.certText }}</p>
             <button class="btn btn--on-dark" @click="certOpen = true">
               Переглянути сертифікати
             </button>
           </div>
           <div class="cert__thumbs">
             <img
-              v-for="(c, i) in certificates"
-              :key="c"
-              :src="c"
-              :alt="`Сертифікат ${i + 1}`"
+              v-for="(c, i) in certificateList"
+              :key="i"
+              :src="small(c.image)"
+              :alt="c.title"
               loading="lazy"
               @click="certOpen = true"
             />
@@ -179,12 +142,10 @@ const emailOf = (contact) => contact.split(" ")[0];
     </section>
 
     <!-- Vacancies -->
-    <section class="section vac section-accordion">
+    <section v-if="jobs.length" class="section vac section-accordion">
       <div class="container">
-        <h2 class="title about__h2">Вакансії в команді Біорост</h2>
-        <p class="lead about__h2-lead">
-          Долучайтеся до виробництва органічних добрив у Запоріжжі.
-        </p>
+        <h2 class="title about__h2">{{ texts.about.jobsTitle }}</h2>
+        <p class="lead about__h2-lead">{{ texts.about.jobsText }}</p>
         <ul class="acc">
           <li
             v-for="(job, i) in jobs"
@@ -202,8 +163,8 @@ const emailOf = (contact) => contact.split(" ")[0];
             </button>
             <div v-show="openJob === i" class="acc__body">
               <p class="vac__desc">{{ job.description }}</p>
-              <h4 class="vac__exp">Наші очікування</h4>
-              <ul class="vac__skills">
+              <h4 v-if="job.skills?.length" class="vac__exp">Наші очікування</h4>
+              <ul v-if="job.skills?.length" class="vac__skills">
                 <li v-for="s in job.skills" :key="s">{{ s }}</li>
               </ul>
               <button class="btn btn--primary" @click="applyForJob(job.title)">

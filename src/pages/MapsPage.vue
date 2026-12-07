@@ -1,7 +1,8 @@
 <script setup>
-import { ref, computed } from "vue";
+import texts from "../content/texts.json";
+import { ref, reactive, computed } from "vue";
 import InjTableComponent from "../components/InjTableComponent.vue";
-import { crops, treatmentsWheat, treatmentsCanola } from "../js/injectionMaps";
+import maps from "../content/maps.json";
 import { usePageSeo } from "../js/seo";
 import { consultationQuery } from "../js/contactPrefill";
 
@@ -12,9 +13,14 @@ usePageSeo({
   path: "/maps",
 });
 
+// "expanded" is the open/closed state of a stage on narrow screens.
+const crops = maps.crops.map((c) => ({
+  ...c,
+  stages: reactive(c.stages.map((s) => ({ ...s, expanded: false }))),
+}));
 const active = ref(crops[0].id);
-const treatments = computed(() =>
-  active.value === "wheat" ? treatmentsWheat : treatmentsCanola,
+const treatments = computed(
+  () => crops.find((c) => c.id === active.value).stages,
 );
 </script>
 
@@ -22,13 +28,9 @@ const treatments = computed(() =>
   <div class="page maps">
     <div class="container container--wide">
       <header class="maps__head">
-        <p class="maps__kicker">Технологія живлення · по фазах вегетації</p>
-        <h1 class="maps__title">Карти внесення</h1>
-        <p class="maps__lead">
-          Готові схеми застосування препаратів від обробки пожнивних залишків до
-          наливу зерна. Оберіть культуру – норми та способи внесення для кожного
-          етапу.
-        </p>
+        <p class="maps__kicker">{{ texts.maps.kicker }}</p>
+        <h1 class="maps__title">{{ texts.maps.title }}</h1>
+        <p class="maps__lead">{{ texts.maps.text }}</p>
       </header>
 
       <div class="maps__tabs" role="tablist" aria-label="Культура">
@@ -49,10 +51,7 @@ const treatments = computed(() =>
         <InjTableComponent :key="active" :treatments="treatments" />
       </div>
 
-      <p class="maps__note">
-        * Норми наведено орієнтовно. Точну програму під культуру, ґрунт і фазу
-        підкажуть наші агрономи.
-      </p>
+      <p class="maps__note">{{ texts.maps.note }}</p>
 
       <div class="maps__foot">
         <router-link class="btn btn--primary" :to="consultationQuery()"

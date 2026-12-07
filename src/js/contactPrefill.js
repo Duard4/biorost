@@ -63,6 +63,7 @@ export function resolvePrefill(query, categories) {
     }
     case "application": {
       const subject = "Вакансії";
+      if (!categories[subject]) return null;
       return {
         subject,
         subcategory: bestMatch(query.job, categories[subject]),
