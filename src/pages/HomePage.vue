@@ -29,6 +29,9 @@ const proof = [
   { num: `${items.length}+`, label: texts.home.statProducts },
   { num: "100%", label: texts.home.statOrganic },
 ];
+
+// A dash must not start a line: tie it to the word before it.
+const heroTitle = texts.home.heroTitle.replace(/ ([–—-]) /g, "\u00a0$1 ");
 </script>
 
 <template>
@@ -38,7 +41,7 @@ const proof = [
       <div class="container hero__grid">
         <div class="hero__copy">
           <p class="hero__kicker">{{ texts.home.heroKicker }}</p>
-          <h1 class="hero__title" style="white-space: pre-line">{{ texts.home.heroTitle }}</h1>
+          <h1 class="hero__title" style="white-space: pre-line">{{ heroTitle }}</h1>
           <p class="hero__lead">{{ texts.home.heroText }}</p>
           <div class="hero__actions">
             <router-link class="btn btn--primary" to="/products"
@@ -446,10 +449,25 @@ const proof = [
   justify-content: center;
 }
 
-@media (min-width: 768px) {
+/* Phones: small enough for "Живий ґрунт –" to stay on one line. */
+@media (max-width: 479px) {
+  .hero__title {
+    font-size: clamp(2.1rem, 0.5rem + 7.2vw, 2.5rem);
+  }
+}
+
+/* Tablets keep one column: half of 768px is too narrow for the headline. */
+@media (min-width: 960px) {
   .hero__grid {
     grid-template-columns: 1.05fr 0.95fr;
   }
+  /* Sized to the half-width column, so "ґрунт –" stays on one line. */
+  .hero__title {
+    font-size: clamp(2.5rem, 1rem + 3vw, 3.5rem);
+  }
+}
+
+@media (min-width: 768px) {
   .story__grid {
     grid-template-columns: 0.9fr 1.1fr;
   }

@@ -52,6 +52,10 @@ const current = computed(() => articles[openIndex.value]);
   min-height: 100vh;
 }
 
+/* One readable column, centred on wide screens. */
+.news__inner {
+  max-width: 52rem;
+}
 .news__head {
   margin-bottom: var(--space-8);
 }
@@ -108,7 +112,10 @@ const current = computed(() => articles[openIndex.value]);
   background: var(--brand-wash);
 }
 
+/* Long agronomy words would otherwise widen the page on small phones. */
 .article {
+  overflow-wrap: break-word;
+  hyphens: auto;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
@@ -129,7 +136,7 @@ const current = computed(() => articles[openIndex.value]);
   color: var(--ink);
   font-size: var(--text-base);
   line-height: 1.7;
-  max-width: 70ch;
+  max-width: 60ch;
 }
 .article__body :deep(p) {
   margin: 0 0 var(--space-4);

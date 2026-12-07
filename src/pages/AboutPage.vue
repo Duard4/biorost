@@ -25,7 +25,15 @@ const openRow = ref(0);
 const toggleRow = (i) => (openRow.value = openRow.value === i ? null : i);
 
 const certificates = certificateList.map((c) => c.image);
+// The card on phones takes both of its lines from the first document.
+const certName = certificateList[0]?.title || "Сертифікати";
+const certNote = certificateList[0]?.note || "";
 const certOpen = ref(false);
+const certIndex = ref(0);
+const openCert = (i = 0) => {
+  certIndex.value = i;
+  certOpen.value = true;
+};
 
 const openJob = ref(null);
 const toggleJob = (i) => (openJob.value = openJob.value === i ? null : i);
@@ -123,20 +131,46 @@ const emailOf = (contact) => contact.split(" ")[0];
           <div class="cert__copy">
             <h2 class="cert__title">{{ texts.about.certTitle }}</h2>
             <p class="cert__text">{{ texts.about.certText }}</p>
-            <button class="btn btn--on-dark" @click="certOpen = true">
+            <button class="btn btn--on-dark cert__all" @click="openCert()">
               Переглянути сертифікати
             </button>
           </div>
           <div class="cert__thumbs">
-            <img
+            <button
               v-for="(c, i) in certificateList"
               :key="i"
-              :src="small(c.image)"
-              :alt="c.title"
-              loading="lazy"
-              @click="certOpen = true"
-            />
+              type="button"
+              class="cert__open"
+              :aria-label="c.title"
+              @click="openCert(i)"
+            >
+              <img :src="small(c.image)" alt="" loading="lazy" />
+            </button>
           </div>
+          <!-- Phones: one entry to the whole set instead of a row per page. -->
+          <button
+            type="button"
+            class="cert__entry"
+            :aria-label="`Переглянути: ${certName} ${certNote}`"
+            @click="openCert()"
+          >
+            <span class="cert__stack" aria-hidden="true">
+              <img
+                v-for="(c, i) in certificateList.slice(0, 2)"
+                :key="i"
+                :src="small(c.image)"
+                alt=""
+                loading="lazy"
+              />
+            </span>
+            <span class="cert__label">
+              {{ certName }}
+              <small v-if="certNote">{{ certNote }}</small>
+            </span>
+            <svg class="cert__chevron" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>
@@ -179,6 +213,7 @@ const emailOf = (contact) => contact.split(" ")[0];
     <CertificateModal
       :show-modal="certOpen"
       :images="certificates"
+      :start="certIndex"
       @close="certOpen = false"
     />
   </div>
@@ -220,7 +255,7 @@ const emailOf = (contact) => contact.split(" ")[0];
   font-size: var(--text-lg);
   line-height: 1.6;
   color: var(--muted);
-  max-width: 68ch;
+  max-width: 58ch;
   margin: 0;
   text-wrap: pretty;
 }
@@ -402,17 +437,111 @@ const emailOf = (contact) => contact.split(" ")[0];
   grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: var(--space-3);
 }
-.cert__thumbs img {
+.cert__open {
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+.cert__open img {
+  display: block;
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius-sm);
-  cursor: pointer;
   background: var(--surface);
   transition: transform var(--dur) var(--ease-out-quart);
 }
-.cert__thumbs img:hover {
+.cert__open:hover img {
   transform: translateY(-4px);
+}
+.cert__open:focus-visible,
+.cert__entry:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.cert__entry {
+  display: none;
+}
+
+/* Phones: same look as the application maps and the menu. */
+@media (max-width: 767px) {
+  .cert {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-5);
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--ink);
+  }
+  .cert__title {
+    line-height: 1.15;
+    color: var(--brand-ink);
+  }
+  .cert__text {
+    margin: 0;
+    color: var(--muted);
+  }
+  .cert__all,
+  .cert__thumbs {
+    display: none;
+  }
+  .cert__entry {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    text-align: left;
+    cursor: pointer;
+  }
+  .cert__entry:hover,
+  .cert__entry:active {
+    border-color: var(--brand);
+  }
+  /* Two pages peeking from under each other: "there is more than one". */
+  .cert__stack {
+    display: grid;
+    flex: none;
+    padding: 0 10px 8px 0;
+  }
+  .cert__stack img {
+    grid-area: 1 / 1;
+    width: 52px;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  .cert__stack img:first-child {
+    z-index: 1;
+  }
+  .cert__stack img + img {
+    transform: translate(10px, 8px);
+  }
+  .cert__label {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--ink);
+  }
+  .cert__label small {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--text-sm);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .cert__chevron {
+    flex: none;
+    color: var(--brand);
+  }
 }
 
 /* Vacancies extras */
@@ -446,7 +575,7 @@ const emailOf = (contact) => contact.split(" ")[0];
   .acc__item,
   .acc__icon::before,
   .acc__icon::after,
-  .cert__thumbs img {
+  .cert__open img {
     transition: none;
   }
 }

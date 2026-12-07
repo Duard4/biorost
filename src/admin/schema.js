@@ -113,9 +113,10 @@ export const SECTIONS = [
     name: "certificates",
     label: "Сертифікати",
     ...list("certificates", "Сертифікати", [
-      text("title", "Назва"),
-      responsive({ ...photo("image", "Фото сертифіката", "content-images"), wide: true }),
-    ], { add: "Додати сертифікат", create: () => ({ id: newId(), title: "Сертифікат", image: "" }) }),
+      text("title", "Назва (у першого фото — верхній рядок картки на телефоні)"),
+      text("note", "Підпис під назвою (лише в першого фото, можна не заповнювати)"),
+      responsive({ ...photo("image", "Фото документа", "content-images"), wide: true }),
+    ], { add: "Додати фото документа", create: () => ({ id: newId(), title: "Сертифікат", image: "" }) }),
   },
   {
     name: "images",

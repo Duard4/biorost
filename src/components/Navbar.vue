@@ -323,6 +323,13 @@ onUnmounted(() => {
 .topbar__loc-full {
   display: none;
 }
+/* The address, phone and Instagram do not fit a 320px screen with wide gaps. */
+@media (max-width: 360px) {
+  .topbar__inner,
+  .topbar__contacts {
+    gap: var(--space-3);
+  }
+}
 .topbar__since {
   display: none;
   color: var(--spark);

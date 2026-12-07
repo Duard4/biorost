@@ -1,12 +1,13 @@
 [
   {
     "id": "c1",
-    "title": "Сертифікат 1",
+    "title": "Органік Стандарт",
+    "note": "№ 24-1492-04-01",
     "image": "/assets/content-images/certificate-1.webp"
   },
   {
     "id": "c2",
-    "title": "Сертифікат 2",
+    "title": "Додаток: перелік продукції",
     "image": "/assets/content-images/certificate-2.webp"
   }
 ]

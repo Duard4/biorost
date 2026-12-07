@@ -30,6 +30,15 @@ export default {
             type: Array,
             required: true,
         },
+        start: {
+            type: Number,
+            default: 0,
+        },
+    },
+    watch: {
+        showModal(shown) {
+            if (shown) this.currentIndex = this.start;
+        },
     },
     data() {
         return {

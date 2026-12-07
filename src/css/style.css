@@ -44,10 +44,17 @@ body {
 }
 
 /* ── Headings ──────────────────────────────────────────────────── */
+/* Without this, headings inherit the loose 1.6 of body text. */
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
 .title {
   font-family: var(--font-display);
+  font-size: var(--text-2xl);
   font-weight: 700;
-  line-height: 1.06;
+  line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--brand-ink);
   text-wrap: balance;
