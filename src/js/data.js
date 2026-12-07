@@ -1,4 +1,4 @@
-// Products and managers are edited in the admin panel (/admin).
+// Products and managers are edited in the admin panel (/admin-biorost/).
 // This module only shapes the JSON into what the components expect.
 import products from "../content/products.json";
 import people from "../content/managers.json";

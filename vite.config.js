@@ -28,7 +28,7 @@ export default defineConfig(async () => {
 
   return {
     // The editor is a separate page, so its code is not loaded by site visitors.
-    build: { rollupOptions: { input: { main: 'index.html', admin: 'admin/index.html' } } },
+    build: { rollupOptions: { input: { main: 'index.html', admin: 'admin-biorost/index.html' } } },
     plugins: [
       {
         // index.html preloads the main photo, which the editor can replace.
