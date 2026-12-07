@@ -19,7 +19,7 @@ function fakeGitHub(live, { refStatus = 200 } = {}) {
   const writes = [];
   const reply = (body, status = 200) => ({ ok: status < 300, status, json: async () => body });
   const fetcher = async (url, { method = "GET", body } = {}) => {
-    const path = url.split("/repos/Duard4/biorost/")[1];
+    const path = url.split(/\/repos\/[^/]+\/[^/]+\//)[1];
     if (method !== "GET") writes.push({ method, path, body: JSON.parse(body) });
     if (method === "PATCH") return reply({}, refStatus);
     if (path.startsWith("git/ref/")) return reply({ object: { sha: "head" } });

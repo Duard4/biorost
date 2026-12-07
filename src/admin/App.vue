@@ -10,7 +10,7 @@ import { FILES } from "./files";
 import { bundled } from "./content";
 import { loadDraft, saveDraft, clearDraft } from "./store";
 import { changes, same } from "./diff";
-import { client, publish, readLive, changedSections, usedImages, REPO, BRANCH } from "./github";
+import { client, publish, readLive, changedSections, usedImages } from "./github";
 import { validate } from "../js/validate";
 import { prepare, refusal, LIMITS } from "./image";
 import { clean, cleanContent } from "./html";
@@ -371,7 +371,7 @@ async function reset() {
         <h2>Крок 2 з 2. Підтвердіть публікацію</h2>
         <p>Зміни ({{ list.length }}) побачать усі відвідувачі biorost.ua.</p>
         <label v-if="!token && !testMode" class="field">
-          <span class="field__label">Токен GitHub для {{ REPO }}, гілка {{ BRANCH }}</span>
+          <span class="field__label">Токен GitHub</span>
           <input v-model="tokenInput" type="password" autocomplete="current-password" />
         </label>
         <label class="field">

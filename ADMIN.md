@@ -19,7 +19,7 @@
 Створює власник репозиторію: GitHub → Settings → Developer settings → Personal access tokens →
 Fine-grained tokens → Generate new token.
 
-- Repository access: Only select repositories → `Duard4/biorost`
+- Repository access: Only select repositories → репозиторій сайту `biorost`
 - Permissions → Repository permissions → Contents: **Read and write**
 
 Створюйте токен з обмеженим строком дії (наприклад, 90 днів). Редактор не зберігає його: після
